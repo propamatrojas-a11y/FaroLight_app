@@ -1,5 +1,4 @@
-
-name: Compilar FaroLight
+name: Compilador FaroLight
 
 on:
   workflow_dispatch:
@@ -7,106 +6,87 @@ on:
 permissions:
   contents: read
 
-defaults:
-  run:
-    working-directory: FaroLight
-
 jobs:
-  android:
-    name: FaroLight Android
-    runs-on: ubuntu-latest
-
+  build:
+    name: FaroLight ${{ matrix.platform }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: Android
+            os: ubuntu-latest
+          - platform: iOS
+            os: macos-15
+          - platform: Windows
+            os: windows-latest
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
     steps:
       - uses: actions/checkout@v4
-
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-
+      - name: Localizar proyecto FaroLight
+        run: |
+          ROOT=$(node -e 'const fs=require("fs"),p=require("path"); function find(d){if(fs.existsSync(p.join(d,"capacitor.config.json")) && fs.existsSync(p.join(d,"package.json"))) return d; for(const e of fs.readdirSync(d,{withFileTypes:true})){if(e.isDirectory()&&!e.name.startsWith(".")&&e.name!=="node_modules"){const r=find(p.join(d,e.name));if(r)return r;}}} const r=find(".");if(!r){console.error("No se encontro el proyecto FaroLight");process.exit(1)}console.log(r)')
+          echo "PROJECT_DIR=$ROOT" >> "$GITHUB_ENV"
+          echo "Proyecto: $ROOT"
+          cat "$ROOT/package.json"
       - uses: actions/setup-java@v4
+        if: matrix.platform == 'Android'
         with:
           distribution: temurin
           java-version: 21
-
       - uses: android-actions/setup-android@v3
-
+        if: matrix.platform == 'Android'
       - name: Instalar dependencias
-        run: npm install
-
+        working-directory: ${{ env.PROJECT_DIR }}
+        run: npm install --no-audit --no-fund
       - name: Preparar Android e iconos
+        if: matrix.platform == 'Android'
+        working-directory: ${{ env.PROJECT_DIR }}
         run: npm run android
-
       - name: Compilar APK y AAB
-        working-directory: FaroLight/android
-        run: bash gradlew assembleDebug bundleDebug
-
-      - name: Publicar Android
-        uses: actions/upload-artifact@v4
-        with:
-          name: FaroLight-Android
-          path: |
-            FaroLight/android/app/build/outputs/apk/debug/*.apk
-            FaroLight/android/app/build/outputs/bundle/debug/*.aab
-          if-no-files-found: error
-
-  ios:
-    name: FaroLight iOS
-    runs-on: macos-15
-
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-
-      - name: Instalar dependencias
-        run: npm install
-
+        if: matrix.platform == 'Android'
+        working-directory: ${{ env.PROJECT_DIR }}
+        run: cd android && bash gradlew assembleDebug bundleDebug --stacktrace
       - name: Preparar iOS e iconos
+        if: matrix.platform == 'iOS'
+        working-directory: ${{ env.PROJECT_DIR }}
         run: npm run ios
-
-      - name: Compilar iOS
+      - name: Compilar iOS sin firma
+        if: matrix.platform == 'iOS'
+        working-directory: ${{ env.PROJECT_DIR }}
         run: |
-          xcodebuild \
-            -workspace ios/App/App.xcworkspace \
-            -scheme App \
-            -configuration Release \
-            -sdk iphoneos \
-            -derivedDataPath build \
-            CODE_SIGNING_ALLOWED=NO build
-
+          xcodebuild -workspace ios/App/App.xcworkspace -scheme App -configuration Release -sdk iphoneos -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
           mkdir -p Payload
           cp -R build/Build/Products/Release-iphoneos/App.app Payload/
           zip -qr FaroLight-unsigned.ipa Payload
-
-      - name: Publicar iOS
-        uses: actions/upload-artifact@v4
+      - name: Compilar Windows
+        if: matrix.platform == 'Windows'
+        working-directory: ${{ env.PROJECT_DIR }}
+        run: npm run windows
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      - uses: actions/upload-artifact@v4
+        if: matrix.platform == 'Android'
+        with:
+          name: FaroLight-Android
+          path: |
+            ${{ env.PROJECT_DIR }}/android/app/build/outputs/apk/debug/*.apk
+            ${{ env.PROJECT_DIR }}/android/app/build/outputs/bundle/debug/*.aab
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: matrix.platform == 'iOS'
         with:
           name: FaroLight-iOS
-          path: FaroLight/FaroLight-unsigned.ipa
+          path: ${{ env.PROJECT_DIR }}/FaroLight-unsigned.ipa
           if-no-files-found: error
-
-  windows:
-    name: FaroLight Windows
-    runs-on: windows-latest
-
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-
-      - name: Instalar dependencias
-        run: npm install
-
-      - name: Compilar instalador Windows
-        run: npm run windows
-
-      - name: Publicar Windows
-        uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v4
+        if: matrix.platform == 'Windows'
         with:
           name: FaroLight-Windows
-          path: FaroLight/dist/*.exe
+          path: ${{ env.PROJECT_DIR }}/dist/*.exe
           if-no-files-found: error

@@ -1,3 +1,35 @@
+name: Compilador FaroLight
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: FaroLight ${{ matrix.platform }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: Android
+            os: ubuntu-latest
+          - platform: iOS
+            os: macos-15
+          - platform: Windows
+            os: windows-latest
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Localizar proyecto FaroLight
+        run: |
           ROOT=$(node -e 'const fs=require("fs"),p=require("path"); function find(d){if(fs.existsSync(p.join(d,"capacitor.config.json")) && fs.existsSync(p.join(d,"package.json"))) return d; for(const e of fs.readdirSync(d,{withFileTypes:true})){if(e.isDirectory()&&!e.name.startsWith(".")&&e.name!=="node_modules"){const r=find(p.join(d,e.name));if(r)return r;}}} const r=find(".");if(!r){console.error("No se encontro el proyecto FaroLight");process.exit(1)}console.log(r)')
           echo "PROJECT_DIR=$ROOT" >> "$GITHUB_ENV"
           echo "Proyecto: $ROOT"

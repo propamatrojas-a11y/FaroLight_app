@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#102d50"><title>FARO LIGHT | Generador de cotizaciones</title>
+  <link rel="icon" href="assets/logo_farolight.png"><link rel="stylesheet" href="styles.css">
+  <script src="../../vendor/exceljs.min.js"></script>
+  <script src="../../vendor/html2pdf.bundle.min.js"></script>
+  <script src="../../vendor/jszip.min.js"></script>
+<script src="../../native.js"></script><script src="../../bridge.js"></script><link rel="stylesheet" href="../../module.css"></head>
+<body>
+<div id="loginScreen" class="login-screen">
+  <form id="loginForm" class="login-card">
+    <img src="assets/logo_farolight.png" alt="FARO LIGHT" class="login-logo">
+    <p class="eyebrow">ACCESO PRIVADO</p>
+    <h1>Panel de administración</h1>
+    <p class="muted">Ingresa con las credenciales autorizadas.</p>
+    <label>Usuario<input id="loginUsername" autocomplete="username" required></label>
+    <label>Contraseña<input id="loginPassword" type="password" autocomplete="current-password" required></label>
+    <p id="loginError" class="login-error" role="alert"></p>
+    <button class="btn primary" type="submit">Iniciar sesión</button>
+  </form>
+</div>
+<div id="appShell" hidden>
+<header class="topbar"><div class="brand"><img src="assets/logo_farolight.png" alt="Faro Light"><div><strong>FARO LIGHT</strong><small>ILUMINACIÓN SIN LÍMITES</small></div></div><div class="top-actions"><span class="status"><i></i> Generador de cotizaciones</span><button class="btn ghost" id="quoteTabBtn" aria-current="page">Nueva cotización</button><button class="btn ghost" id="historyBtn">Historial</button><button class="btn ghost" id="logoutBtn">Cerrar sesión</button></div></header>
+<main class="wrap">
+  <nav class="tabs" aria-label="Secciones"><button class="tab active" id="quoteTab">Nueva cotización</button><button class="tab" id="historyTab">Historial</button></nav>
+  <div id="quoteWorkspace">
+  <section class="intro"><div><p class="eyebrow">GESTIÓN COMERCIAL</p><h1>Nueva Cotización de Proyectos</h1><p class="muted">Completa los datos y genera tu documento con el formato de FARO LIGHT.</p></div><div class="doc-chip"><span>NÚMERO SIGUIENTE</span><b id="nextNumber">Consultando…</b></div></section>
+  <div class="toolbar"><button class="btn secondary" id="saveDraftBtn" type="button">Guardar avances</button><button class="btn primary" id="saveFinalBtn" type="button">Guardar</button><button class="btn ghost" id="newQuoteBtn" type="button">Nueva cotización</button><button class="btn secondary" id="previewBtn">Vista previa</button><button class="btn secondary" id="excelBtn">↓ Exportar a Excel</button><button class="btn primary" id="pdfBtn">↓ Exportar a PDF</button></div>
+  <form id="quoteForm">
+    <section class="panel"><div class="section-title"><span>01</span><div><h2>Datos de la cotización</h2><p>Identificación del cliente y del proyecto.</p></div></div>
+      <div class="fields">
+        <label>Fecha de emisión<input id="date" type="date" required></label><label>Nombre del cliente<input id="client" required placeholder="Nombre o razón social"></label>
+        <label>RUT<input id="rut" placeholder="12.345.678-9"></label><label>Giro<input id="business" placeholder="Actividad comercial"></label>
+        <label class="wide">Dirección del cliente<input id="address" placeholder="Dirección completa"></label><label>Contacto<input id="contact" placeholder="Nombre de contacto"></label>
+        <label>Correo electrónico<input id="email" type="email" placeholder="correo@empresa.cl"></label><label>Condición de pago<input id="payment" placeholder="Ej. 30 días"></label>
+        <label class="wide">Obra / Proyecto<input id="project" placeholder="Nombre de la obra"></label><label class="wide">Dirección de entrega<input id="delivery" placeholder="Dirección de entrega"></label>
+      </div>
+    </section>
+    <section class="panel"><div class="section-title"><span>02</span><div><h2>Detalle de productos</h2><p>Agrega todos los productos que necesites. Puedes adjuntar una imagen por producto.</p></div></div>
+      <div class="table-scroll"><table class="items"><thead><tr><th>Ítem</th><th>Imagen</th><th>Cantidad</th><th>Características / luminaria</th><th>Valor unitario</th><th>Total</th><th>Observaciones</th><th></th></tr></thead><tbody id="itemsBody"></tbody></table></div>
+      <div class="add-product-row"><button type="button" class="btn secondary" id="addProductBtn">＋ Agregar producto</button><span id="productCount" class="muted">10 productos iniciales</span></div>
+      <div class="totals"><div><span>Total neto</span><b id="net">$0</b></div><div><span>IVA (19%)</span><b id="tax">$0</b></div><div class="grand"><span>Total</span><b id="grand">$0</b></div></div>
+    </section>
+    <section class="panel note-panel"><div class="section-title"><span>03</span><div><h2>Observaciones generales</h2><p>Información adicional que aparecerá en el documento.</p></div></div><textarea id="notes" rows="3" placeholder="Escribe aquí condiciones, alcances u observaciones adicionales…"></textarea></section>
+  </form>
+  </div>
+  <section class="panel history-panel" id="historyPanel" hidden><div class="section-title"><span>↺</span><div><h2>Historial de cotizaciones</h2><p>Abre y edita cotizaciones conservando su correlativo. Los datos se guardan en este navegador.</p></div></div><div class="history-tools"><input id="historySearch" type="search" placeholder="Buscar por número o cliente"><button class="btn primary" id="downloadAllPdfs">Descargar todos los PDF (.ZIP)</button></div><div id="historyList" class="history-list"></div></section>
+  <footer>FARO LIGHT SpA · Iluminación sin límites <span>Generador de cotizaciones</span></footer>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<script src="auth.js"></script>
+<script src="app.js"></script>
+</div>
+</body></html>

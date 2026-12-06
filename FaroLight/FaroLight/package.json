@@ -1,0 +1,55 @@
+{
+  "name": "farolight",
+  "version": "1.0.0",
+  "private": true,
+  "main": "desktop/main.cjs",
+  "scripts": {
+    "prepare:web": "node scripts/prepare.cjs",
+    "android": "npm run prepare:web && cap add android && capacitor-assets generate --android && cap sync android",
+    "ios": "npm run prepare:web && cap add ios && capacitor-assets generate --ios && cap sync ios",
+    "windows": "npm run prepare:web && electron-builder --win nsis --x64",
+    "start": "npm run prepare:web && electron ."
+  },
+  "dependencies": {
+    "@capacitor/core": "7.4.3",
+    "@capacitor/android": "7.4.3",
+    "@capacitor/ios": "7.4.3",
+    "@capacitor/filesystem": "^7.0.0",
+    "@capacitor/share": "^7.0.0",
+    "exceljs": "4.4.0",
+    "html2pdf.js": "0.10.1",
+    "jszip": "3.10.1",
+    "jspdf": "2.5.2",
+    "jspdf-autotable": "3.8.4",
+    "html2canvas": "1.4.1",
+    "xlsx": "0.18.5"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "7.4.3",
+    "electron": "^39.0.0",
+    "electron-builder": "^26.0.0",
+    "esbuild": "^0.25.0",
+    "@capacitor/assets": "^3.0.5"
+  },
+  "build": {
+    "appId": "cl.farolight.intranet",
+    "productName": "FaroLight",
+    "files": [
+      "desktop/**/*",
+      "www/**/*",
+      "package.json",
+      "assets/icon.ico"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "assets/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "installerIcon": "assets/icon.ico",
+      "uninstallerIcon": "assets/icon.ico",
+      "installerHeaderIcon": "assets/icon.ico"
+    }
+  }
+}

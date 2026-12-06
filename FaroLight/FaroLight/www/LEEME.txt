@@ -1,0 +1,6 @@
+FARO LIGHT INTRANET
+Subir el contenido completo de esta carpeta a un alojamiento web estatico, manteniendo las subcarpetas. Abrir index.html mediante HTTP/HTTPS. No abrir mediante file://.
+Usuario: admin. Clave: la misma de los sistemas originales (FaroLight2026!). Acceso de interfaz solamente, no seguridad real: la clave es visible en JavaScript. Usar en entorno privado.
+Los cuatro modulos conservan sus motores y plantillas originales. La segunda variante de proyectos se eligio por su CSS ampliado; su JavaScript coincide con la primera. Los proyectos usan claves separadas para evitar colisiones con cotizaciones comerciales. Los datos previos de proyectos NO se migran automaticamente. Los datos comerciales, ordenes y fichas conservan claves originales, pero solo son accesibles en el mismo origen y perfil de navegador. Respaldar antes de sustituir cualquier instalacion. No borrar los sitios originales.
+Las bibliotecas PDF/Excel/ZIP originales se cargan desde CDN y requieren internet. Los datos se almacenan localmente; no hay servidor de base de datos ni sincronizacion entre equipos.
+Validacion: sintaxis JavaScript comprobada. El navegador de pruebas bloqueo la navegacion, por lo que no se verificaron flujos completos ni exportaciones. Probar con datos ficticios antes de usar en produccion.

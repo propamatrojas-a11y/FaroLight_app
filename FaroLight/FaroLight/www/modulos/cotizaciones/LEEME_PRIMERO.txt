@@ -1,0 +1,44 @@
+FARO LIGHT - GENERADOR DE COTIZACIONES
+Actualización: ajustes de tabla, PDF e historial
+
+CAMBIOS INCLUIDOS
+1. Campo CANTIDAD más angosto.
+2. Campo VALOR UNITARIO más angosto.
+3. Campo CARACTERÍSTICAS / LUMINARIA más ancho.
+4. Generación de PDF directa, sin imprimir la página de la aplicación ni producir una hoja en blanco inicial.
+5. Pestaña independiente HISTORIAL.
+6. Búsqueda de cotizaciones por número, cliente o proyecto.
+7. Descarga individual de cada PDF generado.
+8. Botón para descargar todos los PDF guardados en un ZIP.
+9. Se conserva el login interno y el correlativo local existentes.
+
+PUBLICACIÓN
+- Descomprime la carpeta FaroLight_Netlify.
+- Sube la carpeta a Netlify Drop o publícala en tu sitio Netlify.
+- La aplicación usa librerías cargadas desde CDN, por lo que el navegador necesita conexión a internet.
+
+IMPORTANTE SOBRE EL HISTORIAL PDF
+- Los PDF que se generen desde esta versión se guardan localmente en el navegador (IndexedDB), sin base de datos ni servidor.
+- El ZIP incluye los PDF que estén guardados en ese mismo navegador y sitio.
+- Los registros antiguos del historial se mantienen, pero los PDF creados con versiones anteriores no se pueden recuperar automáticamente si no fueron guardados como archivos PDF.
+- El historial y los PDF locales no se sincronizan entre distintos computadores ni navegadores.
+- No borres los datos del sitio en el navegador si deseas conservar el historial y los PDF.
+
+LOGIN INTERNO
+Las credenciales siguen configuradas en auth.js. Recuerda que este login de frontend es una barrera básica y no una autenticación segura frente a usuarios técnicos, ya que el código se descarga al navegador.
+
+
+ACTUALIZACIÓN 06-11-2026
+- Guardar avances: conserva el formulario y crea/actualiza una cotización en Historial.
+- Guardar: marca la cotización como guardada, sin perder el número.
+- Historial > Editar: recupera datos, productos e imágenes y conserva el correlativo.
+- Guardado de emergencia: el formulario se conserva automáticamente en este navegador.
+- Nueva cotización: inicia otra numeración solo cuando corresponde.
+- Exportar a PDF/Excel: actualiza el documento actual, sin duplicar el número.
+- Datos editables e imágenes: IndexedDB local; historial resumido y copia de trabajo: localStorage.
+IMPORTANTE: sin servidor ni base de datos remota, NO se sincroniza entre equipos.
+No borres datos del sitio ni uses modo incógnito para guardar trabajo.
+El login en auth.js es solo una barrera visual, no seguridad real.
+Las cotizaciones de versiones anteriores pueden tener PDF pero no datos editables.
+
+VERSIONES: Selecciona A-Z antes de guardar. Las versiones no avanzan el correlativo; guardar o exportar sin letra lo avanza. Desde Historial, Crear nueva versión copia los datos sin modificar el original. Guardar avances reserva el identificador sin avanzar el contador. Para conservar datos publica en el mismo sitio y navegador.

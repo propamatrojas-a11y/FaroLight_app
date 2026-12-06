@@ -1,0 +1,1 @@
+(()=>{const source=document.getElementById("correlative"), target=document.getElementById("bannerCorrelative"); if(!source||!target)return; const sync=()=>{target.textContent=source.value||"—"}; new MutationObserver(sync).observe(document.getElementById("editorHeading"),{childList:true,subtree:true,characterData:true}); sync();})();

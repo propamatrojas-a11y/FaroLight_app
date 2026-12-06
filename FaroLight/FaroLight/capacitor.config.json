@@ -1,0 +1,8 @@
+{
+  "appId": "cl.farolight.intranet",
+  "appName": "FaroLight",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
